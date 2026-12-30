@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ListView?>
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
@@ -12,9 +13,13 @@
       spacing="15">
 
       <Label text="Habit Tracker"/>
-      <TextField fx:id="campoHabito" promptText="Digite um hábito"/>
+      <TextField fx:id="campoHabito" promptText="Digite um hábito" onAction="#adicionarHabito"/>
       <Button text="Adicionar hábito" 
       onAction="#adicionarHabito"/>
       <Label fx:id="mensagem" text="Seus hábitos aparecerão aqui"/>
+      <ListView fx:id="listaHabitos"
+          prefHeight="200"
+          prefWidth="250"/>
+      
 
 </VBox>
