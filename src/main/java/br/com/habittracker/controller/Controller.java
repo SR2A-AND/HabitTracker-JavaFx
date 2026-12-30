@@ -2,7 +2,6 @@ package br.com.habittracker.controller;
 
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import br.com.habittracker.model.Habito;
@@ -15,20 +14,12 @@ public class Controller {
     private Label mensagem;
 
     @FXML 
-    private Button botao;
-
-    @FXML 
     private TextField campoHabito;
 
     @FXML
     private ListView<String> listaHabitos;
 
     private List<Habito> habitos = new ArrayList<>();
-
-    @FXML
-    public void mostrarMensagem() {
-        mensagem.setText("Meu primeiro evento no javafx!");
-    }
 
     @FXML
     public void adicionarHabito() {
@@ -40,8 +31,27 @@ public class Controller {
             Habito habito = new Habito(nome);
             habitos.add(habito);
             listaHabitos.getItems().add(habito.getNome());
-            mensagem.setText("Hábito adicionado: " + nome);
             campoHabito.clear();
+            mensagem.setText("Hábito adicionado: " + nome);
+        }
+    }
+
+    @FXML
+    public void concluirHabito() {
+        int indice = listaHabitos.getSelectionModel().getSelectedIndex();
+
+        if (indice == -1) {
+            mensagem.setText("Selecione um hábito primeiro.");
+        } else {
+            Habito habito = habitos.get(indice);
+
+            habito.setStatus(!habito.getStatus());
+
+            if (habito.getStatus()) {
+                listaHabitos.getItems().set( indice, "✓ " + habito.getNome());
+            } else {
+                listaHabitos.getItems().set(indice, habito.getNome());
+            }
         }
     }
 }

@@ -14,12 +14,11 @@
 
       <Label text="Habit Tracker"/>
       <TextField fx:id="campoHabito" promptText="Digite um hábito" onAction="#adicionarHabito"/>
-      <Button text="Adicionar hábito" 
-      onAction="#adicionarHabito"/>
-      <Label fx:id="mensagem" text="Seus hábitos aparecerão aqui"/>
       <ListView fx:id="listaHabitos"
           prefHeight="200"
           prefWidth="250"/>
+      <Button text="Concluir hábito"
+        onAction="#concluirHabito"/>
       
 
 </VBox>
